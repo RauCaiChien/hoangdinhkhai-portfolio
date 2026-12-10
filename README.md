@@ -6,8 +6,7 @@
 ---
 
 ### 🌐 Live Links
-* **Interactive Portfolio (English):** https://raucaichien.github.io/hoangdinhkhai-portfolio/
-* **Interactive Portfolio (Tiếng Việt):** https://raucaichien.github.io/hoangdinhkhai-portfolio/?lang=vi
+* **Interactive Portfolio:** https://raucaichien.github.io/hoangdinhkhai-portfolio/
 * **Live Sandbox Demo (Render):** https://hoangdinhkhai-portfolio.onrender.com/
 
 ---
