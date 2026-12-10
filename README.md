@@ -36,7 +36,7 @@
 No external packages required (`Python 3.8+` standard library only):
 
 ```bash
-git clone [https://github.com/RauCaiChien/hoangdinhkhai-portfolio.git](https://github.com/RauCaiChien/hoangdinhkhai-portfolio.git)
+git clone https://github.com/RauCaiChien/hoangdinhkhai-portfolio.git
 cd hoangdinhkhai-portfolio
 python portfolio_demo_v2.py
 ```
