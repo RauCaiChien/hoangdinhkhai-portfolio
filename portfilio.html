@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoàng Đình Khải — Operations Automation Portfolio</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --ink-soft: #334155;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-light: #eff6ff;
+    --primary-border: #bfdbfe;
+    --emerald: #047857;
+    --emerald-bg: #ecfdf5;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --dark: #0b1220;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top Navigation */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 11px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .nav-links a:hover { color: var(--primary); }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Language Switcher Pill */
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.15s ease;
+  }
+  .lang-btn:hover { color: var(--ink); }
+  .lang-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: 0.15s ease;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: #1e40af; }
+  .btn-outline { background: #fff; color: var(--ink); border-color: #cbd5e1; }
+  .btn-outline:hover { background: #f1f5f9; }
+  .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 7px; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #172554 55%, #1d4ed8 100%);
+    color: #fff;
+    padding: 64px 24px 56px;
+  }
+  .hero-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: 40px;
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+  }
+  .hero-sub {
+    font-size: 16.5px;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0 0 24px;
+    max-width: 620px;
+  }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .hero-meta a { color: #fff; text-decoration: none; border-bottom: 1px dashed rgba(255,255,255,0.4); }
+  .hero-card {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius);
+    padding: 22px;
+    backdrop-filter: blur(8px);
+  }
+  .hero-card h3 {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #93c5fd;
+  }
+  .mini-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .mini-stat {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 13px;
+  }
+  .mini-stat .num { font-size: 25px; font-weight: 800; line-height: 1.1; letter-spacing: -0.5px; }
+  .mini-stat .lbl { font-size: 11.5px; color: rgba(255, 255, 255, 0.78); margin-top: 4px; }
+
+  /* Main Layout */
+  .container { max-width: 1120px; margin: 0 auto; padding: 48px 24px; }
+  .section { margin-bottom: 56px; }
+  .sec-head { margin-bottom: 24px; }
+  .sec-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .sec-title {
+    margin: 0 0 6px;
+    font-size: 26px;
+    letter-spacing: -0.4px;
+    color: var(--ink);
+  }
+  .sec-desc { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 740px; }
+
+  /* Cards & Badges */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .project-card { margin-bottom: 24px; padding: 28px; }
+  .proj-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+  .proj-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    border: 1px solid var(--primary-border);
+    padding: 3px 9px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+  .proj-title { margin: 0 0 6px; font-size: 21px; letter-spacing: -0.3px; }
+  .proj-tagline { margin: 0; color: var(--muted); font-size: 14px; }
+  .impact-badge {
+    background: var(--emerald-bg);
+    color: var(--emerald);
+    border: 1px solid #a7f3d0;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .proj-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .sub-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .sub-box h4 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ink-soft);
+  }
+  .sub-box p { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-soft); }
+  .sub-box p:last-child { margin-bottom: 0; }
+  .clean-list { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-soft); }
+  .clean-list li { margin-bottom: 6px; }
+  .clean-list li:last-child { margin-bottom: 0; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+  .tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  /* Interactive Rule Simulator inside Project 2 */
+  .sim-panel {
+    margin-top: 18px;
+    background: var(--dark);
+    color: #e2e8f0;
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .sim-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .sim-head h4 { margin: 0; font-size: 13.5px; color: #38bdf8; letter-spacing: 0.2px; }
+  .sim-head span { font-size: 12px; color: #94a3b8; }
+  .sim-btns { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .sim-btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .sim-btn:hover { background: #334155; }
+  .sim-btn.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
+  .sim-out {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 13px 15px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .verdict-pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .v-go { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #059669; }
+  .v-block { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #dc2626; }
+
+  /* Architecture Diagram */
+  .arch-flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .arch-node {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--primary);
+    border-radius: 10px;
+    padding: 15px;
+  }
+  .arch-node h4 { margin: 0 0 6px; font-size: 13.5px; color: var(--ink); }
+  .arch-node p { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+  /* Experience & Skills */
+  .two-col { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; }
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .exp-role { font-size: 18px; font-weight: 700; margin: 0; }
+  .exp-co { font-size: 14px; font-weight: 600; color: var(--primary); }
+  .exp-date { font-size: 12.5px; color: var(--muted); font-weight: 600; background: #f1f5f9; padding: 3px 10px; border-radius: 99px; }
+
+  .skill-group { margin-bottom: 16px; }
+  .skill-group:last-child { margin-bottom: 0; }
+  .skill-group h4 { margin: 0 0 8px; font-size: 13px; color: var(--ink); }
+  .pill-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-pill {
+    font-size: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-weight: 600;
+  }
+  .skill-pill.neutral {
+    background: #f1f5f9;
+    color: #334155;
+    border-color: #e2e8f0;
+  }
+
+  /* Demo Callout */
+  .demo-banner {
+    background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+  .demo-banner h4 { margin: 0 0 4px; font-size: 16px; color: var(--ink); }
+  .demo-banner p { margin: 0; font-size: 13.5px; color: var(--ink-soft); max-width: 640px; }
+
+  /* Footer */
+  footer {
+    background: var(--ink);
+    color: #cbd5e1;
+    padding: 40px 24px;
+  }
+  .footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  footer h3 { margin: 0 0 6px; color: #fff; font-size: 20px; }
+  footer p { margin: 0; font-size: 13.5px; color: #94a3b8; }
+  .contact-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-inner, .proj-grid, .two-col, .sim-out { grid-template-columns: 1fr; }
+    .arch-flow { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 32px; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 560px) {
+    .arch-flow { grid-template-columns: 1fr; }
+  }
+
+  /* Print to PDF */
+  @media print {
+    .nav, .no-print { display: none !important; }
+    body { background: #fff; font-size: 12px; }
+    .hero { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 28px 20px; }
+    .container { padding: 20px 10px; }
+    .card, .project-card { box-shadow: none; break-inside: avoid; padding: 16px; margin-bottom: 14px; }
+    .sim-panel { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    footer { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">HK</span>
+      <span>Hoàng Đình Khải</span>
+    </a>
+    <div class="nav-links">
+      <a href="#projects" data-i18n="nav_projects">Automation Projects</a>
+      <a href="#architecture" data-i18n="nav_arch">System Design</a>
+      <a href="#experience" data-i18n="nav_exp">Experience</a>
+      <a href="#skills" data-i18n="nav_skills">Skills</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </div>
+    <div class="nav-actions no-print">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" id="btn_en" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" id="btn_vi" onclick="setLang('vi')">VI</button>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" onclick="window.print()" data-i18n="btn_pdf">⬇ Export PDF</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow" data-i18n="hero_eyebrow">OPERATIONS SPECIALIST · OPS AUTOMATION &amp; PROCESS OPTIMIZATION</div>
+      <h1>Hoàng Đình Khải</h1>
+      <p class="hero-sub" data-i18n="hero_sub">
+        Operations Specialist with 4+ years running high-volume online class operations (7,000+ bookings/month).
+        I build practical Python &amp; web automation tools with AI to replace repetitive LMS lookups, enforce financial validation rules, and keep peak-hour operations fast and accurate.
+      </p>
+      <div class="hero-cta no-print">
+        <a class="btn btn-primary" href="#projects" data-i18n="hero_cta_1">Explore Automation Projects</a>
+        <a class="btn btn-outline" href="#sandbox" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.3)" data-i18n="hero_cta_2">Interactive Demo Architecture</a>
+      </div>
+      <div class="hero-meta">
+        <span data-i18n="hero_loc">📍 Ho Chi Minh City, Vietnam</span>
+        <span>✉ <a href="mailto:khaihoangvt1998@gmail.com">khaihoangvt1998@gmail.com</a></span>
+        <span>📞 <a href="tel:0982866418">0982 866 418</a></span>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3 data-i18n="stats_title">Operational &amp; Automation Impact</h3>
+      <div class="mini-stat-grid">
+        <div class="mini-stat">
+          <div class="num">90%</div>
+          <div class="lbl" data-i18n="stat_1">Faster peak-hour teacher slot discovery</div>
+        </div>
+        <div class="mini-stat">
+          <div class="num">80%</div>
+          <div class="lbl" data-i18n="stat_2">Less time on multi-week fixed scheduling</div>
+        </div>
+        <div class="mini-stat">
+          <div class="num">7,000+</div>
+          <div class="lbl" data-i18n="stat_3">Monthly bookings managed (~1,600/week)</div>
+        </div>
+        <div class="mini-stat">
+          <div class="num">800+</div>
+          <div class="lbl" data-i18n="stat_4">Active students supported per month</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- PROJECTS SECTION -->
+  <section class="section" id="projects">
+    <div class="sec-head">
+      <div class="sec-kicker" data-i18n="proj_kicker">Featured Case Studies</div>
+      <h2 class="sec-title" data-i18n="proj_sec_title">Operations Automation Tools Built in Production</h2>
+      <p class="sec-desc" data-i18n="proj_sec_desc">
+        Each tool started from a real daily bottleneck in EdTech scheduling operations—designed around real LMS HTTP workflows, strict business rules, and server-safe rate control.
+      </p>
+    </div>
+
+    <!-- PROJECT 1 -->
+    <article class="card project-card">
+      <div class="proj-top">
+        <div>
+          <span class="proj-num" data-i18n="p1_num">PROJECT 01 · WEB UI + CLI</span>
+          <h3 class="proj-title" data-i18n="p1_title">Fixed Teacher Finder &amp; Multi-Week Schedule Matcher</h3>
+          <p class="proj-tagline" data-i18n="p1_tag">Multi-threaded LMS schedule scanner with teaching-proof validation, Hide-slot auditing, and server-safe adaptive throttling.</p>
+        </div>
+        <span class="impact-badge" data-i18n="p1_badge">−80% Bulk Scheduling Time</span>
+      </div>
+
+      <div class="proj-grid">
+        <div class="sub-box">
+          <h4 data-i18n="lbl_problem">Operational Problem</h4>
+          <p data-i18n="p1_prob_1">
+            Assigning a fixed teacher for multi-week courses required manually checking each teacher's calendar week by week across consecutive 30-minute shifts (1, 2, or 3 slots depending on 25m / 45m / 60m / 90m courses).
+          </p>
+          <p data-i18n="p1_prob_2">
+            Early manual and v1 checks also surfaced "ghost availability"—teachers who opened slots on the calendar but had no recent history of actually teaching in those hours, or hidden fixed-student reservations that caused downstream clashes.
+          </p>
+        </div>
+
+        <div class="sub-box">
+          <h4 data-i18n="lbl_solution">Core Engineering &amp; Business Logic</h4>
+          <ul class="clean-list">
+            <li data-i18n-html="p1_li_1"><strong>Dual-Window Verification:</strong> Scans both <em>past weeks</em> (confirming completed sessions as active teaching proof) and <em>future weeks</em> (validating consecutive open slots while blocking fixed-student "Show" conflicts and checking 1–3 week lookbacks).</li>
+            <li data-i18n-html="p1_li_2"><strong>Automated "Hide" Priority Audit:</strong> Queries student priority records to distinguish <em>System-assigned Hide</em> (eligible to consider) from <em>Ops-configured Hide</em> (flagged for manual review).</li>
+            <li data-i18n-html="p1_li_3"><strong>Greedy Set-Cover Fallback:</strong> When no single teacher covers every weekly slot, automatically computes an optimal combination of up to 3 teachers.</li>
+            <li data-i18n-html="p1_li_4"><strong>Adaptive Rate Limiter:</strong> Starts conservatively (2 req/s), scales up on stable responses, and halves speed with exponential backoff pause whenever HTTP 429/5xx occurs.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tags">
+        <span class="tag">Python 3</span>
+        <span class="tag">ThreadPoolExecutor</span>
+        <span class="tag" data-i18n="p1_tag_3">Adaptive Rate Limiting (429)</span>
+        <span class="tag">Greedy Set-Cover</span>
+        <span class="tag" data-i18n="p1_tag_5">Multi-Criteria Filtering</span>
+        <span class="tag" data-i18n="p1_tag_6">CSV Export</span>
+      </div>
+    </article>
+
+    <!-- PROJECT 2 -->
+    <article class="card project-card">
+      <div class="proj-top">
+        <div>
+          <span class="proj-num" data-i18n="p2_num">PROJECT 02 · REAL-TIME ENGINE</span>
+          <h3 class="proj-title" data-i18n="p2_title">Compensation-Rate Slot Radar &amp; Auto-Assigner</h3>
+          <p class="proj-tagline" data-i18n="p2_tag">Dual-pipeline peak-hour radar (History-First + JSON Radar) with strict Revenue vs. Income validation and post-assignment stability tracking.</p>
+        </div>
+        <span class="impact-badge" data-i18n="p2_badge">−90% Peak-Hour Lookup Time</span>
+      </div>
+
+      <div class="proj-grid">
+        <div class="sub-box">
+          <h4 data-i18n="lbl_problem">Operational Problem</h4>
+          <p data-i18n="p2_prob_1">
+            During peak evening hours, finding eligible substitute teachers ("bù rate") from last-minute cancellations meant constantly refreshing multiple LMS screens and racing against time to prevent missed classes.
+          </p>
+          <p data-i18n-html="p2_prob_2">
+            Crucially, cancellation text alone was unreliable: some Ops-initiated cancellations still displayed <em>"Student Cancelled"</em> in the UI, which could trigger invalid compensation-rate assignments if not verified against financial fields.
+          </p>
+        </div>
+
+        <div class="sub-box">
+          <h4 data-i18n="lbl_solution">Core Engineering &amp; Business Logic</h4>
+          <ul class="clean-list">
+            <li data-i18n-html="p2_li_1"><strong>Dual Parallel Radars:</strong> Combines a <em>History-First Radar</em> monitoring the cancelled-session feed with a <em>JSON Schedule Radar</em> filtering substitute pools by compensation tags, exclusion rules, and teacher naming rules.</li>
+            <li data-i18n-html="p2_li_2"><strong>"Clean History" Financial Rule:</strong> Cross-checks <code>Revenue</code> vs. <code>Income</code> before any assignment—approving only genuine student cancellations (<code>Revenue &gt; 0</code>) and strictly blocking disguised Ops cancellations (<code>Income &gt; 0, Revenue = 0</code>), 0% comp, or teacher/system cancellations.</li>
+            <li data-i18n-html="p2_li_3"><strong>Pre-Warmed Direct POST:</strong> Groups open bookings by slot/duration and pre-loads CSRF tokens &amp; form metadata to submit assignments immediately while handling race conditions.</li>
+            <li data-i18n-html="p2_li_4"><strong>Post-Assign Stability Monitor:</strong> Verifies server retention after assignment; if Ops manually removes the teacher, the engine places that teacher on a temporary cooldown ban and returns the booking to the watch queue.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Business Rule Tester -->
+      <div class="sim-panel">
+        <div class="sim-head">
+          <h4 data-i18n="sim_title">⚡ Interactive Business Rule Inspector — "Clean History" (Revenue vs. Income)</h4>
+          <span class="no-print" data-i18n="sim_hint">Click any cancellation scenario to inspect the radar's real decision logic</span>
+        </div>
+        <div class="sim-btns no-print">
+          <button type="button" class="sim-btn active" data-rule="student_100" onclick="showRule('student_100', this)" data-i18n="sb_1">Student Cancel · 100% Comp</button>
+          <button type="button" class="sim-btn" data-rule="student_50" onclick="showRule('student_50', this)" data-i18n="sb_2">Student Cancel · 50% Comp</button>
+          <button type="button" class="sim-btn" data-rule="ops_fake" onclick="showRule('ops_fake', this)" data-i18n="sb_3">Disguised Ops Cancel</button>
+          <button type="button" class="sim-btn" data-rule="teacher" onclick="showRule('teacher', this)" data-i18n="sb_4">Teacher Cancel</button>
+          <button type="button" class="sim-btn" data-rule="zero_comp" onclick="showRule('zero_comp', this)" data-i18n="sb_5">0% Compensation</button>
+        </div>
+        <div class="sim-out" id="rule_out">
+          <div>
+            <div><span data-i18n="sim_lbl_status">Status Text:</span> <strong id="r_text"></strong></div>
+            <div><span data-i18n="sim_lbl_fin">Financials :</span> <strong id="r_fin"></strong></div>
+            <div style="color:#94a3b8;margin-top:4px" id="r_why"></div>
+          </div>
+          <div style="text-align:right">
+            <span class="verdict-pill v-go" id="r_badge"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tags">
+        <span class="tag" data-i18n="p2_tag_1">Dual Parallel Polling</span>
+        <span class="tag" data-i18n="p2_tag_2">Revenue vs. Income Guardrail</span>
+        <span class="tag" data-i18n="p2_tag_3">CSRF Pre-Warming</span>
+        <span class="tag" data-i18n="p2_tag_4">Race-Condition Handling</span>
+        <span class="tag" data-i18n="p2_tag_5">Cooldown Ban &amp; Recovery</span>
+      </div>
+    </article>
+
+    <!-- PROJECT 3 -->
+    <article class="card project-card" id="sandbox">
+      <div class="proj-top">
+        <div>
+          <span class="proj-num" data-i18n="p3_num">PROJECT 03 · INTERACTIVE SANDBOX</span>
+          <h3 class="proj-title" data-i18n="p3_title">Ops Automation Studio — Offline Mock LMS &amp; Split-Screen Demo</h3>
+          <p class="proj-tagline" data-i18n="p3_tag">Zero-dependency Python sandbox recreating the full LMS + Automation workflow with 100% synthetic data for safe public demonstration.</p>
+        </div>
+        <span class="impact-badge" data-i18n="p3_badge">Zero Company Data · Pure Stdlib</span>
+      </div>
+
+      <div class="proj-grid">
+        <div class="sub-box">
+          <h4 data-i18n="p3_why_title">Why I Built This Sandbox</h4>
+          <p data-i18n="p3_why_1">
+            Production Ops tools rely on internal company portals, session cookies, and private student/teacher records that cannot be shared publicly.
+          </p>
+          <p data-i18n-html="p3_why_2">
+            To let recruiters and hiring managers test the real automation behavior safely, I built a self-contained local/cloud Mock LMS Server in pure Python (zero <code>pip install</code> required) that serves real HTTP JSON endpoints, simulated latency, and triggerable HTTP 429 spikes.
+          </p>
+        </div>
+
+        <div class="sub-box">
+          <h4 data-i18n="p3_feat_title">Interactive Capabilities</h4>
+          <ul class="clean-list">
+            <li data-i18n-html="p3_li_1"><strong>50/50 Split-Screen View:</strong> Left panel runs the editable <em>Mock Company LMS</em> (click any 30-min teacher slot to change availability or fire Ops cancellations); right panel runs the live <em>Ops Automation Tools</em>.</li>
+            <li data-i18n-html="p3_li_2"><strong>Live API &amp; Network Trace:</strong> Bottom inspector logs every real <code>GET</code> / <code>POST</code> request, latency (ms), HTTP status, and inspectable JSON payload moving between the tools and mock LMS.</li>
+            <li data-i18n-html="p3_li_3"><strong>Real-Time Throttle Monitor:</strong> Displays 60-second request/sec charts with a one-click <em>Simulate HTTP 429 Overload</em> button to verify adaptive backoff live.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="demo-banner no-print">
+        <div>
+          <h4 data-i18n="demo_title">Live Sandbox Ready for Deployment (Render / Koyeb / Local Python)</h4>
+          <p data-i18n-html="demo_desc">Run locally with <code>python ops_portfolio_demo_v2_2.py</code> or link your deployed sandbox URL below so reviewers can interact with the Split-Screen demo in one click.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-primary btn-sm" href="mailto:khaihoangvt1998@gmail.com?subject=Live%20Demo%20-%20Ops%20Automation%20Studio" data-i18n="demo_btn_1">▶ Request / Open Live Demo</a>
+          <a class="btn btn-outline btn-sm" href="#contact" data-i18n="demo_btn_2">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="tags">
+        <span class="tag">Python Standard Library</span>
+        <span class="tag">ThreadingHTTPServer</span>
+        <span class="tag" data-i18n="p3_tag_3">Split-Screen Web UI</span>
+        <span class="tag">Live API Trace</span>
+        <span class="tag" data-i18n="p3_tag_5">HTTP 429 Simulator</span>
+        <span class="tag" data-i18n="p3_tag_6">Cloud-Ready (PORT/HOST)</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ARCHITECTURE SECTION -->
+  <section class="section" id="architecture">
+    <div class="sec-head">
+      <div class="sec-kicker" data-i18n="arch_kicker">How It Works</div>
+      <h2 class="sec-title" data-i18n="arch_title">End-to-End Automation Architecture</h2>
+      <p class="sec-desc" data-i18n="arch_desc">Designed with operational reliability in mind: fast enough for peak-hour slots, conservative enough to protect internal servers.</p>
+    </div>
+
+    <div class="arch-flow">
+      <div class="arch-node">
+        <h4 data-i18n="arch_1_t">1. Data Ingestion</h4>
+        <p data-i18n="arch_1_d">Concurrent HTTP polling against LMS schedule, booking, priority, and cancelled-session endpoints with pre-warmed CSRF forms.</p>
+      </div>
+      <div class="arch-node">
+        <h4 data-i18n="arch_2_t">2. Server Protection</h4>
+        <p data-i18n="arch_2_d">Adaptive Rate Limiter paces requests dynamically, detects HTTP 429/5xx bursts, pauses with exponential backoff, and recovers smoothly.</p>
+      </div>
+      <div class="arch-node">
+        <h4 data-i18n="arch_3_t">3. Ops Rule Engine</h4>
+        <p data-i18n="arch_3_d">Enforces multi-week teaching proof, Hide-source lookup (System vs. Ops), Greedy Set-Cover matching, and Revenue vs. Income filtering.</p>
+      </div>
+      <div class="arch-node">
+        <h4 data-i18n="arch_4_t">4. Action &amp; Monitoring</h4>
+        <p data-i18n="arch_4_d">Exports ranked teacher shortlists (CSV) or submits direct POST assignments, then monitors retention and handles Ops removals automatically.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE & SKILLS -->
+  <section class="section" id="experience">
+    <div class="two-col">
+      <div class="card">
+        <div class="sec-kicker" data-i18n="exp_kicker">Work Experience</div>
+        <div class="exp-header">
+          <div>
+            <h3 class="exp-role" data-i18n="exp_role">Operations &amp; Customer Care Specialist</h3>
+            <div class="exp-co" data-i18n="exp_co">Kyna English · Ho Chi Minh City</div>
+          </div>
+          <span class="exp-date" data-i18n="exp_date">2022 – Present</span>
+        </div>
+
+        <ul class="clean-list">
+          <li data-i18n-html="exp_li_1"><strong>High-Volume Class Operations:</strong> Manage schedules and teacher assignments for <strong>800+ active students/month</strong>, handling <strong>7,000+ bookings/month</strong> (~1,600/week) to maintain on-time class delivery.</li>
+          <li data-i18n-html="exp_li_2"><strong>AI-Assisted Ops Automation:</strong> Independently learned AI development workflows (Gemini, Claude, Cursor) to build Python automation tools that cut peak-hour teacher discovery time by <strong>90%</strong> and multi-week scheduling time by <strong>80%</strong> with fewer clashes.</li>
+          <li data-i18n-html="exp_li_3"><strong>Customer Care &amp; Live Incident Resolution:</strong> Resolve student inquiries and escalations promptly while coordinating across teacher management and internal departments during live shifts.</li>
+          <li data-i18n-html="exp_li_4"><strong>Continuous Process Improvement:</strong> Audit recurring scheduling errors and root causes daily to tighten operational rules, accuracy, and response speed.</li>
+        </ul>
+      </div>
+
+      <div class="card" id="skills">
+        <div class="sec-kicker" data-i18n="sk_kicker">Capabilities &amp; Background</div>
+        <h3 style="margin:0 0 16px;font-size:18px" data-i18n="sk_title">Skills &amp; Education</h3>
+
+        <div class="skill-group">
+          <h4 data-i18n="sk_g1">Operations &amp; Customer Support</h4>
+          <div class="pill-wrap">
+            <span class="skill-pill" data-i18n="sk_p1">Class Scheduling</span>
+            <span class="skill-pill" data-i18n="sk_p2">Peak-Hour Dispatch</span>
+            <span class="skill-pill" data-i18n="sk_p3">Incident Management</span>
+            <span class="skill-pill" data-i18n="sk_p4">Complaint Handling</span>
+            <span class="skill-pill" data-i18n="sk_p5">Process Optimization</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h4 data-i18n="sk_g2">Automation, AI &amp; Technical Stack</h4>
+          <div class="pill-wrap">
+            <span class="skill-pill neutral" data-i18n="sk_t1">Python (HTTP, Threading, Web/CLI)</span>
+            <span class="skill-pill neutral">Gemini / Claude / Cursor</span>
+            <span class="skill-pill neutral" data-i18n="sk_t3">LMS Operations</span>
+            <span class="skill-pill neutral">Google Sheets &amp; Excel</span>
+            <span class="skill-pill neutral">Google Workspace &amp; Zoom</span>
+          </div>
+        </div>
+
+        <div class="skill-group" style="padding-top:12px;border-top:1px solid var(--line)">
+          <h4 data-i18n="sk_g3">Education &amp; Languages</h4>
+          <p style="margin:0 0 6px;font-size:13px;color:var(--ink-soft)" data-i18n-html="edu_uni">
+            <strong>Ho Chi Minh City University of Technology (HCMUT)</strong><br>
+            Electrical &amp; Electronics Engineering (Part-time, 2017–2020 · Completed 3 years of study)
+          </p>
+          <p style="margin:0;font-size:13px;color:var(--muted)" data-i18n-html="edu_lang">
+            <strong>Languages:</strong> Vietnamese (Native) · English (Basic reading &amp; workplace communication)
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="footer-inner">
+    <div>
+      <h3 data-i18n="ft_title">Let's Talk Operations Automation</h3>
+      <p data-i18n="ft_desc">Open to Operations Specialist, Ops Automation, and Process Optimization roles in Ho Chi Minh City.</p>
+    </div>
+    <div class="contact-row">
+      <a class="btn btn-primary btn-sm" href="mailto:khaihoangvt1998@gmail.com">✉ khaihoangvt1998@gmail.com</a>
+      <a class="btn btn-outline btn-sm" href="tel:0982866418" style="background:transparent;color:#fff;border-color:#475569">📞 0982 866 418</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  en: {
+    page_title: "Hoàng Đình Khải — Operations Automation Portfolio",
+    nav_projects: "Automation Projects",
+    nav_arch: "System Design",
+    nav_exp: "Experience",
+    nav_skills: "Skills",
+    nav_contact: "Contact",
+    btn_pdf: "⬇ Export PDF",
+
+    hero_eyebrow: "OPERATIONS SPECIALIST · OPS AUTOMATION & PROCESS OPTIMIZATION",
+    hero_sub: "Operations Specialist with 4+ years running high-volume online class operations (7,000+ bookings/month). I build practical Python & web automation tools with AI to replace repetitive LMS lookups, enforce financial validation rules, and keep peak-hour operations fast and accurate.",
+    hero_cta_1: "Explore Automation Projects",
+    hero_cta_2: "Interactive Demo Architecture",
+    hero_loc: "📍 Ho Chi Minh City, Vietnam",
+    stats_title: "Operational & Automation Impact",
+    stat_1: "Faster peak-hour teacher slot discovery",
+    stat_2: "Less time on multi-week fixed scheduling",
+    stat_3: "Monthly bookings managed (~1,600/week)",
+    stat_4: "Active students supported per month",
+
+    proj_kicker: "Featured Case Studies",
+    proj_sec_title: "Operations Automation Tools Built in Production",
+    proj_sec_desc: "Each tool started from a real daily bottleneck in EdTech scheduling operations—designed around real LMS HTTP workflows, strict business rules, and server-safe rate control.",
+
+    lbl_problem: "Operational Problem",
+    lbl_solution: "Core Engineering & Business Logic",
+
+    p1_num: "PROJECT 01 · WEB UI + CLI",
+    p1_title: "Fixed Teacher Finder & Multi-Week Schedule Matcher",
+    p1_tag: "Multi-threaded LMS schedule scanner with teaching-proof validation, Hide-slot auditing, and server-safe adaptive throttling.",
+    p1_badge: "−80% Bulk Scheduling Time",
+    p1_prob_1: "Assigning a fixed teacher for multi-week courses required manually checking each teacher's calendar week by week across consecutive 30-minute shifts (1, 2, or 3 slots depending on 25m / 45m / 60m / 90m courses).",
+    p1_prob_2: "Early manual and v1 checks also surfaced \"ghost availability\"—teachers who opened slots on the calendar but had no recent history of actually teaching in those hours, or hidden fixed-student reservations that caused downstream clashes.",
+    p1_li_1: "<strong>Dual-Window Verification:</strong> Scans both <em>past weeks</em> (confirming completed sessions as active teaching proof) and <em>future weeks</em> (validating consecutive open slots while blocking fixed-student \"Show\" conflicts and checking 1–3 week lookbacks).",
+    p1_li_2: "<strong>Automated \"Hide\" Priority Audit:</strong> Queries student priority records to distinguish <em>System-assigned Hide</em> (eligible to consider) from <em>Ops-configured Hide</em> (flagged for manual review).",
+    p1_li_3: "<strong>Greedy Set-Cover Fallback:</strong> When no single teacher covers every weekly slot, automatically computes an optimal combination of up to 3 teachers.",
+    p1_li_4: "<strong>Adaptive Rate Limiter:</strong> Starts conservatively (2 req/s), scales up on stable responses, and halves speed with exponential backoff pause whenever HTTP 429/5xx occurs.",
+    p1_tag_3: "Adaptive Rate Limiting (429)",
+    p1_tag_5: "Multi-Criteria Filtering",
+    p1_tag_6: "CSV Export",
+
+    p2_num: "PROJECT 02 · REAL-TIME ENGINE",
+    p2_title: "Compensation-Rate Slot Radar & Auto-Assigner",
+    p2_tag: "Dual-pipeline peak-hour radar (History-First + JSON Radar) with strict Revenue vs. Income validation and post-assignment stability tracking.",
+    p2_badge: "−90% Peak-Hour Lookup Time",
+    p2_prob_1: "During peak evening hours, finding eligible substitute teachers (\"bù rate\") from last-minute cancellations meant constantly refreshing multiple LMS screens and racing against time to prevent missed classes.",
+    p2_prob_2: "Crucially, cancellation text alone was unreliable: some Ops-initiated cancellations still displayed <em>\"Student Cancelled\"</em> in the UI, which could trigger invalid compensation-rate assignments if not verified against financial fields.",
+    p2_li_1: "<strong>Dual Parallel Radars:</strong> Combines a <em>History-First Radar</em> monitoring the cancelled-session feed with a <em>JSON Schedule Radar</em> filtering substitute pools by compensation tags, exclusion rules, and teacher naming rules.",
+    p2_li_2: "<strong>\"Clean History\" Financial Rule:</strong> Cross-checks <code>Revenue</code> vs. <code>Income</code> before any assignment—approving only genuine student cancellations (<code>Revenue &gt; 0</code>) and strictly blocking disguised Ops cancellations (<code>Income &gt; 0, Revenue = 0</code>), 0% comp, or teacher/system cancellations.",
+    p2_li_3: "<strong>Pre-Warmed Direct POST:</strong> Groups open bookings by slot/duration and pre-loads CSRF tokens &amp; form metadata to submit assignments immediately while handling race conditions.",
+    p2_li_4: "<strong>Post-Assign Stability Monitor:</strong> Verifies server retention after assignment; if Ops manually removes the teacher, the engine places that teacher on a temporary cooldown ban and returns the booking to the watch queue.",
+    p2_tag_1: "Dual Parallel Polling",
+    p2_tag_2: "Revenue vs. Income Guardrail",
+    p2_tag_3: "CSRF Pre-Warming",
+    p2_tag_4: "Race-Condition Handling",
+    p2_tag_5: "Cooldown Ban & Recovery",
+
+    sim_title: "⚡ Interactive Business Rule Inspector — \"Clean History\" (Revenue vs. Income)",
+    sim_hint: "Click any cancellation scenario to inspect the radar's real decision logic",
+    sb_1: "Student Cancel · 100% Comp",
+    sb_2: "Student Cancel · 50% Comp",
+    sb_3: "Disguised Ops Cancel",
+    sb_4: "Teacher Cancel",
+    sb_5: "0% Compensation",
+    sim_lbl_status: "Status Text:",
+    sim_lbl_fin: "Financials :",
+
+    p3_num: "PROJECT 03 · INTERACTIVE SANDBOX",
+    p3_title: "Ops Automation Studio — Offline Mock LMS & Split-Screen Demo",
+    p3_tag: "Zero-dependency Python sandbox recreating the full LMS + Automation workflow with 100% synthetic data for safe public demonstration.",
+    p3_badge: "Zero Company Data · Pure Stdlib",
+    p3_why_title: "Why I Built This Sandbox",
+    p3_why_1: "Production Ops tools rely on internal company portals, session cookies, and private student/teacher records that cannot be shared publicly.",
+    p3_why_2: "To let recruiters and hiring managers test the real automation behavior safely, I built a self-contained local/cloud Mock LMS Server in pure Python (zero <code>pip install</code> required) that serves real HTTP JSON endpoints, simulated latency, and triggerable HTTP 429 spikes.",
+    p3_feat_title: "Interactive Capabilities",
+    p3_li_1: "<strong>50/50 Split-Screen View:</strong> Left panel runs the editable <em>Mock Company LMS</em> (click any 30-min teacher slot to change availability or fire Ops cancellations); right panel runs the live <em>Ops Automation Tools</em>.",
+    p3_li_2: "<strong>Live API &amp; Network Trace:</strong> Bottom inspector logs every real <code>GET</code> / <code>POST</code> request, latency (ms), HTTP status, and inspectable JSON payload moving between the tools and mock LMS.",
+    p3_li_3: "<strong>Real-Time Throttle Monitor:</strong> Displays 60-second request/sec charts with a one-click <em>Simulate HTTP 429 Overload</em> button to verify adaptive backoff live.",
+    demo_title: "Live Sandbox Ready for Deployment (Render / Koyeb / Local Python)",
+    demo_desc: "Run locally with <code>python ops_portfolio_demo_v2_2.py</code> or link your deployed sandbox URL below so reviewers can interact with the Split-Screen demo in one click.",
+    demo_btn_1: "▶ Request / Open Live Demo",
+    demo_btn_2: "Get in Touch",
+    p3_tag_3: "Split-Screen Web UI",
+    p3_tag_5: "HTTP 429 Simulator",
+    p3_tag_6: "Cloud-Ready (PORT/HOST)",
+
+    arch_kicker: "How It Works",
+    arch_title: "End-to-End Automation Architecture",
+    arch_desc: "Designed with operational reliability in mind: fast enough for peak-hour slots, conservative enough to protect internal servers.",
+    arch_1_t: "1. Data Ingestion",
+    arch_1_d: "Concurrent HTTP polling against LMS schedule, booking, priority, and cancelled-session endpoints with pre-warmed CSRF forms.",
+    arch_2_t: "2. Server Protection",
+    arch_2_d: "Adaptive Rate Limiter paces requests dynamically, detects HTTP 429/5xx bursts, pauses with exponential backoff, and recovers smoothly.",
+    arch_3_t: "3. Ops Rule Engine",
+    arch_3_d: "Enforces multi-week teaching proof, Hide-source lookup (System vs. Ops), Greedy Set-Cover matching, and Revenue vs. Income filtering.",
+    arch_4_t: "4. Action & Monitoring",
+    arch_4_d: "Exports ranked teacher shortlists (CSV) or submits direct POST assignments, then monitors retention and handles Ops removals automatically.",
+
+    exp_kicker: "Work Experience",
+    exp_role: "Operations & Customer Care Specialist",
+    exp_co: "Kyna English · Ho Chi Minh City",
+    exp_date: "2022 – Present",
+    exp_li_1: "<strong>High-Volume Class Operations:</strong> Manage schedules and teacher assignments for <strong>800+ active students/month</strong>, handling <strong>7,000+ bookings/month</strong> (~1,600/week) to maintain on-time class delivery.",
+    exp_li_2: "<strong>AI-Assisted Ops Automation:</strong> Independently learned AI development workflows (Gemini, Claude, Cursor) to build Python automation tools that cut peak-hour teacher discovery time by <strong>90%</strong> and multi-week scheduling time by <strong>80%</strong> with fewer clashes.",
+    exp_li_3: "<strong>Customer Care &amp; Live Incident Resolution:</strong> Resolve student inquiries and escalations promptly while coordinating across teacher management and internal departments during live shifts.",
+    exp_li_4: "<strong>Continuous Process Improvement:</strong> Audit recurring scheduling errors and root causes daily to tighten operational rules, accuracy, and response speed.",
+
+    sk_kicker: "Capabilities & Background",
+    sk_title: "Skills & Education",
+    sk_g1: "Operations & Customer Support",
+    sk_p1: "Class Scheduling",
+    sk_p2: "Peak-Hour Dispatch",
+    sk_p3: "Incident Management",
+    sk_p4: "Complaint Handling",
+    sk_p5: "Process Optimization",
+    sk_g2: "Automation, AI & Technical Stack",
+    sk_t1: "Python (HTTP, Threading, Web/CLI)",
+    sk_t3: "LMS Operations",
+    sk_g3: "Education & Languages",
+    edu_uni: "<strong>Ho Chi Minh City University of Technology (HCMUT)</strong><br>Electrical &amp; Electronics Engineering (Part-time, 2017–2020 · Completed 3 years of study)",
+    edu_lang: "<strong>Languages:</strong> Vietnamese (Native) · English (Basic reading &amp; workplace communication)",
+
+    ft_title: "Let's Talk Operations Automation",
+    ft_desc: "Open to Operations Specialist, Ops Automation, and Process Optimization roles in Ho Chi Minh City."
+  },
+
+  vi: {
+    page_title: "Hoàng Đình Khải — Portfolio Tự Động Hóa Vận Hành (Ops Automation)",
+    nav_projects: "Dự án tự động hóa",
+    nav_arch: "Kiến trúc hệ thống",
+    nav_exp: "Kinh nghiệm",
+    nav_skills: "Kỹ năng",
+    nav_contact: "Liên hệ",
+    btn_pdf: "⬇ Xuất file PDF",
+
+    hero_eyebrow: "CHUYÊN VIÊN VẬN HÀNH · TỰ ĐỘNG HÓA & TỐI ƯU QUY TRÌNH",
+    hero_sub: "Chuyên viên Vận hành với hơn 4 năm kinh nghiệm điều phối hệ thống lớp học trực tuyến quy mô lớn (7.000+ lượt đặt lịch/tháng). Tôi ứng dụng AI để tự xây dựng các công cụ Python & Web tự động hóa, thay thế thao tác kiểm tra LMS thủ công, kiểm soát chặt quy tắc nghiệp vụ và giữ vận hành giờ cao điểm luôn nhanh, chính xác.",
+    hero_cta_1: "Xem các dự án tự động hóa",
+    hero_cta_2: "Kiến trúc Sandbox Demo",
+    hero_loc: "📍 TP. Hồ Chí Minh, Việt Nam",
+    stats_title: "Hiệu quả Vận hành & Tự động hóa",
+    stat_1: "Giảm thời gian tìm giáo viên trống giờ cao điểm",
+    stat_2: "Giảm thời gian xếp lịch giáo viên cố định nhiều tuần",
+    stat_3: "Booking xử lý mỗi tháng (~1.600 ca/tuần)",
+    stat_4: "Học viên được hỗ trợ vận hành mỗi tháng",
+
+    proj_kicker: "Dự án tiêu biểu",
+    proj_sec_title: "Công cụ Tự động hóa Vận hành đã triển khai thực tế",
+    proj_sec_desc: "Mỗi công cụ đều xuất phát từ điểm nghẽn vận hành hằng ngày trong điều phối lớp học EdTech — được thiết kế bám sát luồng dữ liệu HTTP của LMS, quy tắc nghiệp vụ chặt chẽ và cơ chế điều tốc an toàn cho server.",
+
+    lbl_problem: "Bài toán vận hành",
+    lbl_solution: "Giải pháp kỹ thuật & Logic nghiệp vụ",
+
+    p1_num: "DỰ ÁN 01 · WEB UI + CLI",
+    p1_title: "Công cụ Tìm Giáo Viên Cố Định & Khớp Lịch Nhiều Tuần",
+    p1_tag: "Bộ quét lịch LMS đa luồng tích hợp kiểm chứng bằng chứng thực dạy, rà soát ca ẩn (Hide) và điều tốc thích ứng bảo vệ server.",
+    p1_badge: "−80% Thời gian xếp lịch cố định",
+    p1_prob_1: "Việc gán giáo viên cố định cho các khóa học kéo dài nhiều tuần đòi hỏi kiểm tra thủ công lịch từng giáo viên theo từng tuần, đảm bảo đủ số ô 30 phút liên tiếp (1, 2 hoặc 3 ô tùy chương trình 25 phút / 45 phút / 60 phút / 90 phút).",
+    p1_prob_2: "Cách kiểm tra thủ công và phiên bản đầu tiên dễ gặp tình trạng \"lịch mở ảo\" — giáo viên mở ô trên lịch nhưng không có lịch sử giảng dạy thực tế ở khung giờ đó, hoặc vướng các ca học viên cố định ở trạng thái ẩn (Hide) gây trùng lịch về sau.",
+    p1_li_1: "<strong>Kiểm chứng kép Quá khứ &amp; Tương lai:</strong> Quét đồng thời <em>các tuần quá khứ</em> (xác nhận các ca đã hoàn thành làm bằng chứng thực dạy) và <em>các tuần tương lai</em> (kiểm tra đủ số ô trống liên tiếp, chặn xung đột học viên cố định \"Show\" và truy ngược 1–3 tuần).",
+    p1_li_2: "<strong>Tự động rà soát ca ưu tiên \"Hide\":</strong> Truy vấn hồ sơ thời gian ưu tiên của học viên để phân biệt <em>Hide do Hệ thống tự gán</em> (có thể cân nhắc lấy) với <em>Hide do Ops chủ động cài</em> (gắn cảnh báo để kiểm tra kỹ).",
+    p1_li_3: "<strong>Thuật toán ghép giáo viên (Greedy Set-Cover):</strong> Khi không có 1 giáo viên phủ trọn mọi khung giờ trong tuần, hệ thống tự đề xuất phương án ghép tối ưu tối đa 3 giáo viên.",
+    p1_li_4: "<strong>Bộ điều tốc thích ứng (Adaptive Rate Limiter):</strong> Khởi động an toàn ở mức thấp (2 req/s), tự tăng tốc khi server phản hồi ổn định, và lập tức giảm một nửa tốc độ kèm tạm dừng theo cấp số nhân mỗi khi gặp HTTP 429/5xx.",
+    p1_tag_3: "Điều tốc thích ứng (HTTP 429)",
+    p1_tag_5: "Lọc đa tiêu chí",
+    p1_tag_6: "Xuất file CSV",
+
+    p2_num: "DỰ ÁN 02 · REAL-TIME ENGINE",
+    p2_title: "Radar Săn Ca Bù Rate & Tự Động Gán Giáo Viên",
+    p2_tag: "Radar quét song song giờ cao điểm (History-First + JSON Radar) với quy tắc kiểm chứng Revenue vs. Income và giám sát ổn định sau gán.",
+    p2_badge: "−90% Thời gian tìm GV giờ cao điểm",
+    p2_prob_1: "Vào khung giờ cao điểm buổi tối, việc tìm giáo viên dạy bù (\"bù rate\") từ các ca hủy sát giờ đòi hỏi tải lại liên tục nhiều màn hình LMS và chạy đua từng giây để tránh trễ hoặc mất lớp của học viên.",
+    p2_prob_2: "Đặc biệt, dòng trạng thái hủy hiển thị trên giao diện không hoàn toàn đáng tin cậy: một số ca do Ops chủ động hủy vẫn hiện chữ <em>\"Hủy do học viên\"</em>, nếu không đối chiếu dữ liệu tài chính sẽ dẫn đến gán sai diện bù rate.",
+    p2_li_1: "<strong>Radar kép chạy song song:</strong> Kết hợp <em>History-First Radar</em> theo dõi danh sách ca vừa hủy với <em>JSON Schedule Radar</em> lọc danh sách giáo viên dạy bù theo từ khóa bù rate, danh sách loại trừ và quy tắc định danh giáo viên.",
+    p2_li_2: "<strong>Quy tắc tài chính \"Sạch Lịch Sử\":</strong> Đối chiếu <code>Revenue</code> và <code>Income</code> trước mọi thao tác gán — chỉ duyệt ca học viên hủy thật (<code>Revenue &gt; 0</code>) và chặn tuyệt đối các ca Ops hủy giả dạng (<code>Income &gt; 0, Revenue = 0</code>), 0% compensation hoặc ca do GV/Hệ thống hủy.",
+    p2_li_3: "<strong>Nạp sẵn Form &amp; Bắn POST trực tiếp:</strong> Gom nhóm các booking đang mở theo khung giờ/thời lượng, nạp sẵn token CSRF để bắn lệnh gán ngay khi bắt được tín hiệu, đồng thời xử lý tình huống tranh chấp (race condition).",
+    p2_li_4: "<strong>Giám sát ổn định sau gán:</strong> Kiểm tra lại trạng thái trên hệ thống sau khi gán; nếu Ops thủ công gỡ giáo viên ra, tool tự đưa giáo viên đó vào danh sách cấm tạm (cooldown) và trả booking về hàng chờ quét lại.",
+    p2_tag_1: "Quét song song đa luồng",
+    p2_tag_2: "Kiểm soát Revenue vs. Income",
+    p2_tag_3: "Nạp nóng CSRF",
+    p2_tag_4: "Xử lý Race-Condition",
+    p2_tag_5: "Cấm tạm & Tự phục hồi",
+
+    sim_title: "⚡ Bộ kiểm thử quy tắc nghiệp vụ — \"Sạch Lịch Sử\" (Revenue vs. Income)",
+    sim_hint: "Bấm vào từng kịch bản hủy ca để xem logic phán quyết thực tế của Radar",
+    sb_1: "HV hủy · 100% Comp",
+    sb_2: "HV hủy · 50% Comp",
+    sb_3: "Ops hủy giả dạng \"HV hủy\"",
+    sb_4: "Giáo viên hủy",
+    sb_5: "0% Compensation",
+    sim_lbl_status: "Trạng thái hiển thị:",
+    sim_lbl_fin: "Chỉ số tài chính :",
+
+    p3_num: "DỰ ÁN 03 · INTERACTIVE SANDBOX",
+    p3_title: "Ops Automation Studio — Mock LMS Offline & Demo Chia Đôi Màn Hình",
+    p3_tag: "Môi trường giả lập Python thuần (0 thư viện ngoài) tái hiện trọn vẹn hệ thống LMS + Công cụ tự động hóa với 100% dữ liệu giả lập an toàn.",
+    p3_badge: "0 Dữ liệu công ty · Python thuần",
+    p3_why_title: "Lý do xây dựng Sandbox",
+    p3_why_1: "Các công cụ vận hành thực tế gắn liền với cổng nội bộ công ty, cookie đăng nhập và dữ liệu riêng tư của học viên/giáo viên nên không thể chia sẻ công khai.",
+    p3_why_2: "Để nhà tuyển dụng có thể trải nghiệm trực tiếp cách tool vận hành một cách an toàn, tôi xây dựng một Mock LMS Server chạy nội bộ hoặc trên cloud bằng Python thuần (không cần <code>pip install</code>), giả lập đầy đủ endpoint HTTP JSON, độ trễ mạng và kịch bản quá tải HTTP 429.",
+    p3_feat_title: "Tính năng tương tác nổi bật",
+    p3_li_1: "<strong>Giao diện chia đôi 50/50 (Split-Screen):</strong> Nửa trái là <em>Mock Company LMS</em> cho phép bấm sửa trực tiếp từng ô lịch 30 phút của giáo viên hoặc tạo ca hủy; nửa phải là bộ <em>Ops Automation Tools</em> chạy thật theo thời gian thực.",
+    p3_li_2: "<strong>Live API &amp; Network Trace:</strong> Bảng giám sát bên dưới ghi lại mọi request <code>GET</code> / <code>POST</code> thật, độ trễ (ms), mã HTTP và nội dung JSON trao đổi giữa tool và hệ thống giả lập.",
+    p3_li_3: "<strong>Giám sát điều tốc thời gian thực:</strong> Biểu đồ lưu lượng request/giây trong 60 giây kèm nút <em>Giả lập quá tải HTTP 429</em> để kiểm chứng cơ chế tự giảm tốc ngay trên màn hình.",
+    demo_title: "Sẵn sàng chạy Local hoặc triển khai Cloud (Render / Koyeb)",
+    demo_desc: "Chạy trực tiếp trên máy với lệnh <code>python ops_portfolio_demo_v2_2.py</code> hoặc gắn đường link bản deploy để nhà tuyển dụng trải nghiệm giao diện Split-Screen chỉ với 1 cú nhấp chuột.",
+    demo_btn_1: "▶ Yêu cầu / Mở bản Demo trực tiếp",
+    demo_btn_2: "Liên hệ trao đổi",
+    p3_tag_3: "Giao diện Split-Screen",
+    p3_tag_5: "Giả lập HTTP 429",
+    p3_tag_6: "Sẵn sàng Cloud (PORT/HOST)",
+
+    arch_kicker: "Quy trình hoạt động",
+    arch_title: "Kiến trúc Tự động hóa Khép kín",
+    arch_desc: "Thiết kế ưu tiên độ tin cậy vận hành: đủ nhanh để bắt kịp các ca giờ cao điểm, đủ an toàn để không gây tải lên hệ thống nội bộ.",
+    arch_1_t: "1. Thu thập dữ liệu",
+    arch_1_d: "Gọi HTTP đồng thời tới các endpoint lịch giáo viên, booking, hồ sơ ưu tiên và danh sách ca hủy với form CSRF đã nạp sẵn.",
+    arch_2_t: "2. Bảo vệ hệ thống",
+    arch_2_d: "Bộ điều tốc thích ứng tự căn chỉnh nhịp gửi request, phát hiện HTTP 429/5xx, tạm dừng theo cấp số nhân và hồi phục dần.",
+    arch_3_t: "3. Bộ lọc nghiệp vụ",
+    arch_3_d: "Kiểm chứng lịch sử thực dạy nhiều tuần, phân loại nguồn Hide (Hệ thống vs. Ops), ghép lịch Greedy Set-Cover và lọc Revenue vs. Income.",
+    arch_4_t: "4. Thực thi & Giám sát",
+    arch_4_d: "Xuất danh sách giáo viên đạt chuẩn (CSV) hoặc bắn POST gán trực tiếp, sau đó giám sát độ ổn định và tự xử lý khi Ops gỡ ca.",
+
+    exp_kicker: "Kinh nghiệm làm việc",
+    exp_role: "Chuyên viên Vận hành & Chăm sóc Khách hàng",
+    exp_co: "Kyna English · TP. Hồ Chí Minh",
+    exp_date: "2022 – Hiện tại",
+    exp_li_1: "<strong>Vận hành lớp học quy mô lớn:</strong> Quản lý lịch học và điều phối giáo viên cho hơn <strong>800 học viên/tháng</strong>, xử lý trên <strong>7.000 lượt đặt lịch/tháng</strong> (~1.600 ca/tuần) đảm bảo lớp diễn ra đúng giờ.",
+    exp_li_2: "<strong>Tự động hóa vận hành bằng AI:</strong> Tự học quy trình phát triển phần mềm cùng AI (Gemini, Claude, Cursor) để xây dựng các công cụ Python tự động hóa, giúp giảm <strong>90%</strong> thời gian tìm giáo viên trống giờ cao điểm và <strong>80%</strong> thời gian xếp lịch cố định nhiều tuần, hạn chế tối đa trùng lịch.",
+    exp_li_3: "<strong>Chăm sóc khách hàng &amp; Xử lý sự cố trực tuyến:</strong> Tiếp nhận, giải đáp thắc mắc và xử lý khiếu nại của học viên kịp thời; phối hợp nhanh với bộ phận quản lý giáo viên và các phòng ban liên quan để xử lý sự cố phát sinh trong ca học.",
+    exp_li_4: "<strong>Cải tiến quy trình hàng ngày:</strong> Rà soát nguyên nhân gốc rễ các lỗi xếp lịch phổ biến mỗi ngày để điều chỉnh quy trình, nâng cao độ chính xác và tốc độ phản hồi cho học viên.",
+
+    sk_kicker: "Năng lực & Học vấn",
+    sk_title: "Kỹ năng & Nền tảng",
+    sk_g1: "Vận hành & Hỗ trợ khách hàng",
+    sk_p1: "Xếp lịch lớp học",
+    sk_p2: "Điều phối giờ cao điểm",
+    sk_p3: "Xử lý sự cố ca học",
+    sk_p4: "Giải quyết khiếu nại",
+    sk_p5: "Tối ưu quy trình",
+    sk_g2: "Tự động hóa, AI & Công cụ",
+    sk_t1: "Python (HTTP, Đa luồng, Web/CLI)",
+    sk_t3: "Vận hành hệ thống LMS",
+    sk_g3: "Học vấn & Ngoại ngữ",
+    edu_uni: "<strong>Trường Đại học Bách Khoa — ĐHQG TP.HCM (HCMUT)</strong><br>Kỹ thuật Điện – Điện tử (Hệ vừa làm vừa học, 2017–2020 · Hoàn thành chương trình 3 năm)",
+    edu_lang: "<strong>Ngoại ngữ:</strong> Tiếng Việt (Bản ngữ) · Tiếng Anh (Đọc hiểu tài liệu kỹ thuật &amp; giao tiếp công việc cơ bản)",
+
+    ft_title: "Sẵn sàng trao đổi về Tự động hóa Vận hành",
+    ft_desc: "Tìm kiếm cơ hội phát triển ở vị trí Operations Specialist, Ops Automation và Process Optimization tại TP. Hồ Chí Minh."
+  }
+};
+
+const RULES = {
+  student_100: {
+    en: {
+      text: "Hủy do học viên · 100% Compensation",
+      fin: "Revenue = 240,000 VND | Income = 240,000 VND",
+      why: "Rule: Revenue > 0 confirms a genuine student cancellation (100% Comp). Eligible for immediate compensation-rate assignment.",
+      go: true,
+      badge: "✅ APPROVE · AUTO-ASSIGN POST"
+    },
+    vi: {
+      text: "Hủy do học viên · 100% Compensation",
+      fin: "Revenue = 240.000 VNĐ | Income = 240.000 VNĐ",
+      why: "Quy tắc: Revenue > 0 xác nhận học viên hủy thật (100% Comp), đủ điều kiện bắn POST gán bù rate ngay.",
+      go: true,
+      badge: "✅ DUYỆT · BẮN POST GÁN NGAY"
+    }
+  },
+  student_50: {
+    en: {
+      text: "Hủy do học viên · 50% Compensation",
+      fin: "Revenue = 120,000 VND | Income = 0 VND",
+      why: "Rule: Revenue > 0 confirms a valid 50% compensation student cancellation even when Income is 0.",
+      go: true,
+      badge: "✅ APPROVE · AUTO-ASSIGN POST"
+    },
+    vi: {
+      text: "Hủy do học viên · 50% Compensation",
+      fin: "Revenue = 120.000 VNĐ | Income = 0 VNĐ",
+      why: "Quy tắc: Revenue > 0 xác nhận ca học viên hủy hợp lệ (50% Comp) ngay cả khi cột Income bằng 0.",
+      go: true,
+      badge: "✅ DUYỆT · BẮN POST GÁN NGAY"
+    }
+  },
+  ops_fake: {
+    en: {
+      text: "Hủy do học viên · 100% Compensation (Ops-initiated)",
+      fin: "Revenue = 0 VND | Income = 240,000 VND",
+      why: "Rule: Although UI text says \"Student Cancel\", Income > 0 with Revenue = 0 reveals an Ops cancellation — strictly blocked to avoid policy errors.",
+      go: false,
+      badge: "🛡️ BLOCKED · OPS CANCELLATION"
+    },
+    vi: {
+      text: "Hủy do học viên · 100% Compensation (Ops thao tác hủy)",
+      fin: "Revenue = 0 VNĐ | Income = 240.000 VNĐ",
+      why: "Quy tắc: Dù chữ hiển thị \"Hủy do học viên\", nhưng Income > 0 và Revenue = 0 cho thấy Ops chủ động hủy — chặn tuyệt đối để tránh sai chính sách.",
+      go: false,
+      badge: "🛡️ CHẶN · CA DO OPS HỦY"
+    }
+  },
+  teacher: {
+    en: {
+      text: "Hủy do giáo viên · No Compensation",
+      fin: "Revenue = 0 VND | Income = 0 VND",
+      why: "Rule: Teacher-initiated cancellation is excluded from compensation-rate pool.",
+      go: false,
+      badge: "🛡️ BLOCKED · NON-STUDENT CANCEL"
+    },
+    vi: {
+      text: "Hủy do giáo viên · No Compensation",
+      fin: "Revenue = 0 VNĐ | Income = 0 VNĐ",
+      why: "Quy tắc: Ca do giáo viên hủy không thuộc diện bù rate cho giáo viên thay thế.",
+      go: false,
+      badge: "🛡️ CHẶN · KHÔNG PHẢI HV HỦY"
+    }
+  },
+  zero_comp: {
+    en: {
+      text: "Hủy do học viên · 0% Compensation",
+      fin: "Revenue = 0 VND | Income = 0 VND",
+      why: "Rule: Explicit 0% Compensation policy does not qualify for compensation-rate replacement.",
+      go: false,
+      badge: "🛡️ BLOCKED · 0% COMPENSATION"
+    },
+    vi: {
+      text: "Hủy do học viên · 0% Compensation",
+      fin: "Revenue = 0 VNĐ | Income = 0 VNĐ",
+      why: "Quy tắc: Ghi chú 0% Compensation không áp dụng chính sách bù rate.",
+      go: false,
+      badge: "🛡️ CHẶN · 0% COMPENSATION"
+    }
+  }
+};
+
+let currentLang = "en";
+let currentRule = "student_100";
+
+function showRule(key, btn) {
+  currentRule = key;
+  const r = RULES[key][currentLang];
+  document.querySelectorAll(".sim-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.rule === key);
+  });
+  document.getElementById("r_text").textContent = r.text;
+  document.getElementById("r_fin").textContent = r.fin;
+  document.getElementById("r_why").textContent = r.why;
+  const badge = document.getElementById("r_badge");
+  badge.textContent = r.badge;
+  badge.className = "verdict-pill " + (r.go ? "v-go" : "v-block");
+}
+
+function setLang(lang) {
+  if (!I18N[lang]) lang = "en";
+  currentLang = lang;
+  const dict = I18N[lang];
+
+  document.documentElement.lang = lang;
+  document.title = dict.page_title;
+
+  document.getElementById("btn_en").classList.toggle("active", lang === "en");
+  document.getElementById("btn_vi").classList.toggle("active", lang === "vi");
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k] !== undefined) el.textContent = dict[k];
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    const k = el.getAttribute("data-i18n-html");
+    if (dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+
+  showRule(currentRule);
+
+  try {
+    localStorage.setItem("portfolio_lang", lang);
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", lang);
+    window.history.replaceState({}, "", url);
+  } catch (e) {}
+}
+
+(function init() {
+  let initial = "en";
+  try {
+    const paramLang = new URLSearchParams(window.location.search).get("lang");
+    const savedLang = localStorage.getItem("portfolio_lang");
+    if (paramLang === "vi" || paramLang === "en") initial = paramLang;
+    else if (savedLang === "vi" || savedLang === "en") initial = savedLang;
+  } catch (e) {}
+  setLang(initial);
+})();
+</script>
+</body>
+</html>
