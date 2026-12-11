@@ -6,8 +6,8 @@
 ---
 
 ### 🌐 Live Links
-* **Interactive Portfolio:** https://raucaichien.github.io/portfolio/
-* **Live Sandbox Demo (Render):** https://hoangdinhkhai-portfolio.onrender.com/
+* **Interactive Portfolio:** https://raucaichien.github.io/portfolio
+* **Live Sandbox Demo (Render):** https://hoangdinhkhai-portfolio.onrender.com
 
 ---
 
