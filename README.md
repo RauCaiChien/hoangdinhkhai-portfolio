@@ -6,7 +6,7 @@
 ---
 
 ### 🌐 Live Links
-* **Interactive Portfolio:** https://raucaichien.github.io/hoangdinhkhai-portfolio/
+* **Interactive Portfolio:** https://raucaichien.github.io/portfolio/
 * **Live Sandbox Demo (Render):** https://hoangdinhkhai-portfolio.onrender.com/
 
 ---
@@ -35,7 +35,7 @@
 No external packages required (`Python 3.8+` standard library only):
 
 ```bash
-git clone https://github.com/RauCaiChien/hoangdinhkhai-portfolio.git
+git clone https://github.com/RauCaiChien/portfolio.git
 cd hoangdinhkhai-portfolio
 python portfolio_demo_v2.py
 ```
